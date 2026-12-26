@@ -7,7 +7,6 @@ import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 
 public interface PlayerRepository extends JpaRepository<Player, Long> {
-    /** Атомарное списание: 0 строк, если фишек не хватает. */
     @Modifying(flushAutomatically = true, clearAutomatically = true)
     @Query("update Player p set p.chips = p.chips - :amount where p.id = :id and p.chips >= :amount")
     int debit(Long id, int amount);

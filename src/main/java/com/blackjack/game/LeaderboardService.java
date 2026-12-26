@@ -9,7 +9,6 @@ import org.springframework.context.event.EventListener;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Service;
 
-/** Топ по фишкам в Redis Sorted Set. Источник правды — PostgreSQL. */
 @Service
 public class LeaderboardService {
     private static final Logger log = LoggerFactory.getLogger(LeaderboardService.class);
@@ -23,8 +22,6 @@ public class LeaderboardService {
         this.redis = redis;
         this.players = players;
     }
-
-    /** Выполняется после возврата ставок прерванных раундов. */
     @EventListener(ApplicationReadyEvent.class)
     public void rebuild() {
         safely(() -> {
@@ -62,7 +59,6 @@ public class LeaderboardService {
         }
     }
 
-    /** Сбой Redis не должен ломать игру. */
     private void safely(Runnable action) {
         try {
             action.run();

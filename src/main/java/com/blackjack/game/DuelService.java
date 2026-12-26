@@ -9,7 +9,6 @@ import java.util.*;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.support.TransactionTemplate;
 
-/** 1 на 1: приглашение по ссылке и матчмейкинг по одинаковой ставке. */
 @Service
 public class DuelService {
     private static final Duration TURN_TIME = Duration.ofSeconds(45);

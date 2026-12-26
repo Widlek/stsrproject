@@ -11,7 +11,6 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.support.TransactionTemplate;
 
-/** Ежедневный бонус. Дата выдачи в БД, поэтому дважды за день он не начисляется. */
 @Service
 public class DailyBonusService {
     private static final int BONUS = 200;

@@ -13,7 +13,6 @@ import java.util.*;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.support.TransactionTemplate;
 
-/** Комнаты против дилера. Копия каждой комнаты хранится в Redis и восстанавливается после перезапуска. */
 @Service
 public class RoomService {
     private static final int MAX_PLAYERS = 5;

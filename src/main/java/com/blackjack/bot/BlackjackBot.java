@@ -153,7 +153,6 @@ public class BlackjackBot implements SpringLongPollingBot, LongPollingSingleThre
         View view = solo.act(userId, query.getData());
         answer(query, view == null);
         if (view == null) return;
-        // Если текст не изменился (не хватило фишек), Telegram вернёт ошибку, она уйдёт в лог
         leaderboard.refresh(userId);
         int messageId = query.getMessage().getMessageId();
         queue.submit(userId, () -> client.execute(EditMessageText.builder().chatId(userId).messageId(messageId)
@@ -195,7 +194,6 @@ public class BlackjackBot implements SpringLongPollingBot, LongPollingSingleThre
         deliver(duels.expire());
     }
 
-    /** Только ставит сообщения в очереди чатов, сети не ждёт. */
     private void deliver(List<Outbound> messages) {
         for (Outbound m : messages) {
             queue.submit(m.userId(), () -> send(m));
@@ -239,7 +237,6 @@ public class BlackjackBot implements SpringLongPollingBot, LongPollingSingleThre
         syncMenu(userId);
     }
 
-    /** Отправляет нижнее меню, только когда состояние игрока изменилось. */
     private void syncMenu(long userId) {
         Menu menu = rooms.contains(userId) ? Menu.ROOM : duels.isWaiting(userId) ? Menu.WAITING : Menu.MAIN;
         if (menus.get(userId) == menu) return;

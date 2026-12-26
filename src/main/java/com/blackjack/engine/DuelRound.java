@@ -3,7 +3,6 @@ package com.blackjack.engine;
 import java.util.List;
 import java.util.Map;
 
-/** 1 на 1 без дилера: игроки ходят независимо и не видят карт соперника до конца раунда. */
 public class DuelRound {
     private final CardSource source;
     private final long firstId;
@@ -46,7 +45,6 @@ public class DuelRound {
         return List.of(result(firstId, cmp), result(secondId, -cmp));
     }
 
-    /** Перебор = 0, натуральный блекджек старше обычных 21. */
     private int score(Hand h) {
         if (h.isBust()) return 0;
         return h.isBlackjack() ? 22 : h.value();

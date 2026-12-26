@@ -30,7 +30,6 @@ class ChatQueue implements AutoCloseable {
         try {
             task.run();
         } catch (Exception e) {
-            // ошибка не должна обрывать цепочку следующих сообщений
             log.log(System.Logger.Level.WARNING, "Не удалось отправить: " + e.getMessage());
         }
     }

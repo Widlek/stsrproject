@@ -5,10 +5,6 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Раунд против дилера: 1 игрок (соло) или несколько (комната). Игроки ходят по очереди.
- * Движок не знает о балансе: перед doubleDown и split вызывающий код списывает ещё одну ставку.
- */
 public class DealerRound implements java.io.Serializable {
     private final CardSource source;
     private final Map<Long, List<Hand>> hands = new LinkedHashMap<>();
@@ -17,7 +13,6 @@ public class DealerRound implements java.io.Serializable {
     private int currentHand;
     private int turn;
 
-    /** @param bets ставки в порядке очереди ходов */
     public DealerRound(Map<Long, Integer> bets, CardSource source) {
         if (bets.isEmpty()) throw new IllegalArgumentException("Нет игроков");
         bets.values().forEach(Bets::check);
@@ -27,7 +22,6 @@ public class DealerRound implements java.io.Serializable {
             hands.values().forEach(h -> h.getFirst().add(source.draw()));
             dealer.add(source.draw());
         }
-        // Дилер с блекджеком вскрывается сразу: дополнительные ставки не принимаются
         if (dealer.isBlackjack()) hands.values().forEach(h -> h.getFirst().finish());
         advance();
     }
@@ -52,7 +46,6 @@ public class DealerRound implements java.io.Serializable {
         next();
     }
 
-    /** Один сплит за раунд, карты одного достоинства (K и Q не делятся). */
     public void split(long playerId, int turnId) {
         Hand first = activeHand(playerId, turnId);
         if (!canSplit()) throw new IllegalStateException("Сплит недоступен");
@@ -71,7 +64,6 @@ public class DealerRound implements java.io.Serializable {
         next();
     }
 
-    /** Сдача: только первые две карты без сплита, возвращается половина ставки. */
     public void surrender(long playerId, int turnId) {
         Hand hand = activeHand(playerId, turnId);
         if (!canSurrender()) throw new IllegalStateException("Сдаться уже нельзя");
@@ -131,7 +123,6 @@ public class DealerRound implements java.io.Serializable {
     public int turn() { return turn; }
     public List<Hand> handsOf(long playerId) { return List.copyOf(hands.get(playerId)); }
 
-    /** Пока раунд идёт, видна только первая карта дилера. */
     public List<Card> dealerCards() {
         return isOver() ? dealer.cards() : dealer.cards().subList(0, 1);
     }
